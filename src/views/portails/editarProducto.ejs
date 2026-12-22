@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Producto</title>
+</head>
+<body>
+    <h1>Editar Producto</h1>
+    <form action="/productos/editar/<%= producto.id_producto %>" method="POST" enctype="multipart/form-data">
+        <!-- Campos de edición -->
+        <input type="text" name="nombre" value="<%= producto.nombre %>" required>
+        <textarea name="descripcion" required><%= producto.descripcion %></textarea>
+        <input type="number" name="precio" value="<%= producto.precio %>" required>
+        <input type="number" name="cantidad" value="<%= producto.cantidad %>" required>
+        <input type="number" name="stock" value="<%= producto.stock %>" required>
+        <select name="id_categoria" required>
+            <% categorias.forEach(categoria => { %>
+                <option value="<%= categoria.id_categoria %>" <%= producto.id_categoria === categoria.id_categoria ? 'selected' : '' %>><%= categoria.nombre %></option>
+            <% }); %>
+        </select>
+        <input type="file" name="imagen">
+        <button type="submit">Actualizar Producto</button>
+    </form>    
+    
+</body>
+</html>

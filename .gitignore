@@ -1,0 +1,40 @@
+# Node.js
+node_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Base de datos
+*.sqlite
+*.db
+
+# Entornos
+.env
+
+# Archivos de configuración de IDEs
+.vscode/
+.idea/
+
+# Archivos generados por OS
+.DS_Store
+Thumbs.db
+
+# Directorios de build
+/dist
+/build
+
+# Dependencias de frontend
+public/carrito.css
+
+# Archivos de configuración de package-lock
+package-lock.json
+package.json
+
+# Archivos de caché de npm
+.npm
+
+# Archivos temporales
+*.swp
+*.swo

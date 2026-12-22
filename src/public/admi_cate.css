@@ -1,0 +1,144 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #fafafa;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* Encabezado */
+h1 {
+    text-align: center;
+    color: #4A9F5F;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.form-section {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.form-add input {
+    padding: 10px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+.form-add button {
+    padding: 10px 20px;
+    background-color: #4A9F5F;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.form-add button:hover {
+    background-color: #388e3c;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background-color: #4A9F5F; 
+    color: white;
+}
+
+table tr:hover {
+    background-color: #f4f4f4;
+}
+
+/* Acciones (Editar y Eliminar) */
+.actions {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.actions form, .actions a {
+    margin: 0 5px;
+}
+
+/* Estilo para botones */
+.btn {
+    text-decoration: none;
+    padding: 8px 15px;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-edit {
+    background-color: #81C784; 
+}
+
+.btn-edit:hover {
+    background-color: #66bb6a; 
+}
+
+.btn-delete {
+    background-color: #E57373; 
+}
+
+.btn-delete:hover {
+    background-color: #c05e5e; 
+}
+
+.btn-add {
+    background-color: #4A9F5F;
+}
+
+.btn-add:hover {
+    background-color: #388e3c;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+    }
+
+    table {
+        font-size: 0.9rem;
+    }
+
+    .form-add input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions form, .actions a {
+        margin-bottom: 10px;
+    }
+}

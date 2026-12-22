@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="logo-container">
+            <img src="/img/Logo_EssenceChiapas.png" alt="Logo Essencechiapas" class="logo">
+            <h1>Essencechiapas</h1>
+        </div>
+        <div class="header-icons">
+            <a href="/buscar" class="icon-link">
+                <i class="fas fa-search"></i>
+            </a>
+            <a href="/carrito" class="icon-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span> <!-- Mostrar cantidad de productos -->
+            </a>
+            <a href="/auth" class="icon-link">
+                <i class="fas fa-user"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a href="/categorias">Categorías</a></li>
+            <li><a href="/productos">Artículos</a></li>
+            <li><a href="/pedidos">Pedidos</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main>
+        <h2>Bienvenidos</h2>
+        <h4>¡Explora nuestro catálogo de productos!</h4>
+
+        <section class="productos-destacados">
+            <% if (productos && productos.length > 0) { %>
+                <% productos.forEach(producto => { %>
+                    <div class="producto">
+                        <img src="/img/<%= producto.imagen %>" alt="<%= producto.nombre %>">
+                        <h3><%= producto.nombre %></h3>
+                        <p><%= producto.descripcion %></p>
+                        <p><strong>Precio: $<%= producto.precio %></strong></p>
+                        <a href="/productos/<%= producto.id_producto %>" class="btn-detalle">Ver detalle</a>
+                        <!-- Botón de Añadir al carrito -->
+                        <button class="btn-carrito" onclick="añadirAlCarrito(<%= producto.id_producto %>, <%= producto.precio %>)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p>No hay productos destacados disponibles.</p>
+            <% } %>
+        </section>
+    </main>
+
+
+    <!-- Script para manejar el carrito -->
+    <script>
+        let carrito = [];
+
+        function actualizarIconoCarrito() {
+            const cartCount = document.getElementById('cart-count');
+            cartCount.textContent = carrito.length;
+        }
+
+        function añadirAlCarrito(id_producto, precio) {
+            
+            carrito.push({ id_producto, precio });
+
+            actualizarIconoCarrito();
+
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+
+            alert(`Producto con ID ${id_producto} añadido al carrito.`);
+        }
+
+        // Mostrar los productos en el carrito
+        function mostrarCarrito() {
+            let total = 0;
+            let contenidoCarrito = '';
+
+            carrito.forEach(item => {
+                contenidoCarrito += `
+                    <div class="producto-carrito">
+                        <p>Producto ID: ${item.id_producto}</p>
+                        <p>Precio: $${item.precio}</p>
+                    </div>
+                `;
+                total += item.precio;
+            });
+
+            // Mostrar los productos en el carrito y el total
+            document.getElementById('contenido-carrito').innerHTML = contenidoCarrito;
+            document.getElementById('total').textContent = `Total: $${total}`;
+        }
+
+        // Eliminar productos del carrito al pagar
+       
+    async function pagar() {
+        if (carrito.length === 0) {
+            alert('El carrito está vacío.');
+            return;
+        }
+
+        try {
+            const response = await fetch('/pedidos/crear', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    productos: carrito,
+                    total: carrito.reduce((acc, item) => acc + item.precio, 0),
+                }),
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+                alert('¡Pedido creado exitosamente! ID del pedido: ' + data.id_pedido);
+
+                // Vaciar el carrito
+                carrito = [];
+                mostrarCarrito();
+                localStorage.removeItem('carrito');
+            } else {
+                alert('Error al procesar el pedido: ' + data.error);
+            }
+        } catch (error) {
+            console.error('Error al realizar el pedido:', error);
+            alert('Error al conectar con el servidor.');
+        }
+      }
+
+
+
+        window.onload = function() {
+            const carritoGuardado = JSON.parse(localStorage.getItem('carrito'));
+            if (carritoGuardado) {
+                carrito = carritoGuardado;
+                mostrarCarrito(); 
+            }
+        };
+    </script>
+    
+
+</body>
+</html>

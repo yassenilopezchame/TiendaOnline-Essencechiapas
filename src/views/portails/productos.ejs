@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/admi_products.css">
+    <title>Gestión de Productos</title>
+</head>
+<body>
+    <h1>Gestión de Productos</h1>
+
+    <!-- Formulario para agregar producto -->
+    <form action="/productos/agregar" method="POST" enctype="multipart/form-data">
+        <input type="text" name="nombre" placeholder="Nombre del producto" required>
+        <textarea name="descripcion" placeholder="Descripción del producto" required></textarea>
+        <input type="number" name="precio" placeholder="Precio" step="0.01" required>
+        <input type="number" name="cantidad" placeholder="Cantidad" required>
+        <input type="number" name="stock" placeholder="Stock" required>
+        <select name="id_categoria" required>
+            <% categorias.forEach(categoria => { %>
+                <option value="<%= categoria.id_categoria %>"><%= categoria.nombre %></option>
+            <% }); %>
+        </select>
+        <input type="file" name="imagen">
+        <button type="submit">Agregar Producto</button>
+    </form>
+    
+    
+
+    <!-- Tabla de productos -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Stock</th>
+                <th>Categoría</th>
+                <th>Imagen</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% productos.forEach(producto => { %>
+                <tr>
+                    <td><%= producto.id_producto %></td>
+                    <td><%= producto.nombre %></td>
+                    <td><%= producto.descripcion %></td>
+                    <td><%= producto.precio %></td>
+                    <td><%= producto.cantidad %></td>
+                    <td><%= producto.stock %></td>
+                    <td><%= producto.categoria %></td>
+                    <td>
+                        <% if (producto.imagen) { %>
+                            <img src="/img/<%= producto.imagen %>" alt="<%= producto.nombre %>" width="100">
+                        <% } else { %>
+                            Sin imagen
+                        <% } %>
+                    </td>
+                    <td>
+                        
+                        <a href="/productos/editarProducto/<%= producto.id_producto %>" >Editar</a>
+
+                        <a href="/productos/eliminar/<%= producto.id_producto %>" onclick="return confirm('¿Estás seguro de eliminar este producto?');">Eliminar</a>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+    
+</body>
+</html>

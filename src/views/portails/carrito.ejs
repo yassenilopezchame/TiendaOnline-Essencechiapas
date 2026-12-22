@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras</title>
+    <link rel="stylesheet" href="/carrito.css">
+</head>
+<body>
+    <header>
+        <h1>Carrito de Compras</h1>
+    </header>
+
+    <main>
+        <div id="contenido-carrito">
+            <!-- Aquí se mostrarán los productos del carrito -->
+        </div>
+        <p id="total">Total: $0</p>
+        <button onclick="pagar()">Pagar</button>
+    </main>
+
+    <footer>
+        <p>© 2024 Essencechiapas - Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        let carrito = [];
+
+        function actualizarIconoCarrito() {
+            const cartCount = document.getElementById('cart-count');
+            cartCount.textContent = carrito.length;
+        }
+
+        function añadirAlCarrito(id_producto, precio) {
+            // Añadir el producto al carrito
+            carrito.push({ id_producto, precio });
+
+            // Actualizar el icono del carrito
+            actualizarIconoCarrito();
+
+            // Guardar carrito en el localStorage (opcional para persistencia)
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+
+            alert(`Producto con ID ${id_producto} añadido al carrito.`);
+        }
+
+        // Mostrar los productos en el carrito
+        function mostrarCarrito() {
+            let total = 0;
+            let contenidoCarrito = '';
+
+            carrito.forEach(item => {
+                contenidoCarrito += `
+                    <div class="producto-carrito">
+                        <p>Producto ID: ${item.id_producto}</p>
+                        <p>Precio: $${item.precio}</p>
+                    </div>
+                `;
+                total += item.precio;
+            });
+
+            // Mostrar los productos en el carrito y el total
+            document.getElementById('contenido-carrito').innerHTML = contenidoCarrito;
+            document.getElementById('total').textContent = `Total: $${total}`;
+        }
+
+        // Eliminar productos del carrito al pagar
+    async function pagar() {
+        if (carrito.length === 0) {
+            alert('El carrito está vacío.');
+            return;
+        }
+
+        try {
+            const response = await fetch('/pedidos/crear', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    productos: carrito,
+                    total: carrito.reduce((acc, item) => acc + item.precio, 0),
+                }),
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+                alert('¡Pedido creado exitosamente! ID del pedido: ' + data.id_pedido);
+
+                // Vaciar el carrito
+                carrito = [];
+                mostrarCarrito();
+                localStorage.removeItem('carrito');
+            } else {
+                alert('Error al procesar el pedido: ' + data.error);
+            }
+        } catch (error) {
+            console.error('Error al realizar el pedido:', error);
+            alert('Error al conectar con el servidor.');
+        }
+      }
+
+
+        // Recuperar carrito desde el localStorage cuando se carga la página
+        window.onload = function() {
+            const carritoGuardado = JSON.parse(localStorage.getItem('carrito'));
+            if (carritoGuardado) {
+                carrito = carritoGuardado;
+                mostrarCarrito(); // Llamamos a mostrarCarrito para cargar los productos al iniciar
+            }
+        };
+    </script>
+</body>
+</html>
